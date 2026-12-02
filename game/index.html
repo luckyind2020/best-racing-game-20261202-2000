@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sunset Grand Prix — a three-lap circuit racer</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1030; }
+  #game { position: fixed; inset: 0; margin: auto; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Touch controls: hidden until a touch is seen, then shown over the canvas. */
+  #touch { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  body.touch #touch { display: block; }
+  .tbtn {
+    position: absolute; bottom: 24px; width: 76px; height: 76px; border-radius: 50%;
+    background: rgba(255, 247, 236, 0.16); border: 2px solid rgba(255, 247, 236, 0.55);
+    color: #fff7ec; font: bold 30px/76px "Trebuchet MS", system-ui, sans-serif; text-align: center;
+    pointer-events: auto; user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  .tbtn:active { background: rgba(255, 122, 26, 0.55); }
+  #btn-left { left: 20px; }
+  #btn-right { left: 112px; }
+  #btn-brake { right: 112px; }
+  #btn-gas { right: 20px; background: rgba(163, 230, 53, 0.22); }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Sunset Grand Prix: drive three laps of the Sunset Loop against three rivals"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="touch">
+  <div class="tbtn" id="btn-left">&#9664;</div>
+  <div class="tbtn" id="btn-right">&#9654;</div>
+  <div class="tbtn" id="btn-brake">&#9660;</div>
+  <div class="tbtn" id="btn-gas">&#9650;</div>
+</div>
+<script>
+  // Show the touch buttons the first time a touch is seen.
+  window.addEventListener('touchstart', function () { document.body.classList.add('touch'); }, { passive: true });
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
